@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-unspsc-4-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiUnspsc43",
+  "ontologySha256": "907df9fdfd716b951a94f2d6942e6928309c97f0656324a44503c1c1d44287c4",
+  "ontologyMetadataSha256": "40809f987e2e925d11443e5b594c2b06b8c8f6ddd41c4093d8465399416b50e4",
+  "sdkTreeSha256": "10e8eaa1fce4ae6d3e30409b33f15634e07b3e05c766f3051a27610648e90f93",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6a4a7517c646e3d9b38da17afa3a11740b4847b215d896a6bc3c9a6688c890e9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "090fc3762eae2ea83efaf844c6c1e782c938172f4b35b3654ac1b6c5f18e1367"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "56cccfb0911e2aa4b1c9a9b1399e5a4f184ea4b0bb3a8ee41abcf2d7936b83de"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDisposition.ts",
+      "sha256": "7207b8abc2dc12c2ec59ee8497ed090967b0c1b306031c7be4d8ec979b118b98"
+    },
+    {
+      "path": "sdk/ontology/actions/flagHazardConcern.ts",
+      "sha256": "84c420a65c2e2325ca798904586590807aa3827b8788f2c6fe38860f1d504794"
+    },
+    {
+      "path": "sdk/ontology/actions/logDeviceIntake.ts",
+      "sha256": "d9aeef67157c9a28bfc8dd9184f0e22a86af536ac009ae6b839bf3c0ae0e4807"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeDisposition.ts",
+      "sha256": "aff3bf9edd493d560783b56a4c0372b83a461771d9685b6e21f305142983b44c"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleDataWipe.ts",
+      "sha256": "22cc3d523b0faa6d2dce55f81222272c2fbd5e88efc8c0489825c5f4eba8096c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6a93b5b6ada223408cd3577f417376cb54bc1696b012e93e4b0424daa794ded9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8176eef3b4f4d02dd3448076d8eed4e39b5a21ee1f2462a49fbe6a3405f54d9c"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "7ec1e66f77288aecf2311d9bbfdbb51b600f063625effc841f2872d6135051a2"
+    },
+    {
+      "path": "sdk/ontology/objects/DataWipeRecord.ts",
+      "sha256": "412033021ff86ee16bd7f3a7c920a2d3671c1f1e1530190af4b319b00c9c5a1b"
+    },
+    {
+      "path": "sdk/ontology/objects/DispositionProposal.ts",
+      "sha256": "6afa72481ed9808df12594789deb94e07dd9572aecf557fc875a667a4c0f0152"
+    },
+    {
+      "path": "sdk/ontology/objects/IntakeDevice.ts",
+      "sha256": "dbc39880819a2fce1c767f56daf0637b9c3694e6f3e9b9745c238c6aacb609c6"
+    },
+    {
+      "path": "sdk/ontology/objects/RecoveryGovernor.ts",
+      "sha256": "05db9101c121e588eb208481daee5ce0e875b999142920e64f096a54685aab08"
+    },
+    {
+      "path": "sdk/ontology/objects/TriageAssessment.ts",
+      "sha256": "be9bbb0e0882229790190b5176b3a30be11b34fb3f242c80fd4b6b075ea3bc62"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
