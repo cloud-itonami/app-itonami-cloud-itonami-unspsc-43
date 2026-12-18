@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispositionProposal } from './DispositionProposal.js';
+import type { Unspsc43ConceptNode } from './Unspsc43ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RecoveryGovernor {
+export namespace Unspsc43CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorActive'
-    | 'governorPolicyVersion'
-    | 'hazardThreshold'
-    | 'lastPolicyUpdate'
-    | 'maxConcurrentDevices'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedProposals: DispositionProposal.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Unspsc43ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace RecoveryGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace RecoveryGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorActive'
+     *   display name: 'MappingRelation'
      */
-    readonly governorActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorPolicyVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorPolicyVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazardThreshold'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly hazardThreshold: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolicyUpdate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lastPolicyUpdate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxConcurrentDevices'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly maxConcurrentDevices: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RecoveryGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RecoveryGovernor, RecoveryGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Unspsc43CrosswalkEdge, Unspsc43CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecoveryGovernor.Props = keyof RecoveryGovernor.Props,
-  > = $Osdk.Instance<RecoveryGovernor, OPTIONS, K>;
+    K extends keyof Unspsc43CrosswalkEdge.Props = keyof Unspsc43CrosswalkEdge.Props,
+  > = $Osdk.Instance<Unspsc43CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecoveryGovernor.Props = keyof RecoveryGovernor.Props,
+    K extends keyof Unspsc43CrosswalkEdge.Props = keyof Unspsc43CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RecoveryGovernor extends $ObjectTypeDefinition {
+export interface Unspsc43CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RecoveryGovernor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Unspsc43CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RecoveryGovernor.ObjectSet;
-    props: RecoveryGovernor.Props;
-    linksType: RecoveryGovernor.Links;
-    strictProps: RecoveryGovernor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RecoveryGovernor';
-    description: 'The governor-gated actor that enforces policy constraints on device triage, data-wipe scheduling, and disposition proposals.';
-    displayName: 'IT Asset Recovery Governor';
+    objectSet: Unspsc43CrosswalkEdge.ObjectSet;
+    props: Unspsc43CrosswalkEdge.Props;
+    linksType: Unspsc43CrosswalkEdge.Links;
+    strictProps: Unspsc43CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Unspsc43CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting UNSPSC-43 concepts to external registries.';
+    displayName: 'UNSPSC-43 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface RecoveryGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedProposals: $ObjectMetadata.Link<DispositionProposal, true>;
+      sourceConcept: $ObjectMetadata.Link<Unspsc43ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface RecoveryGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface RecoveryGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorActive'
+       *   display name: 'MappingRelation'
        */
-      governorActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorPolicyVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      governorPolicyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazardThreshold'
+       *   display name: 'RepositoryAnchorId'
        */
-      hazardThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolicyUpdate'
+       *   display name: 'TargetConceptCode'
        */
-      lastPolicyUpdate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxConcurrentDevices'
+       *   display name: 'TargetSchemeCode'
        */
-      maxConcurrentDevices: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RecoveryGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RecoveryGovernor';
+    rid: 'ri.Unspsc43CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RecoveryGovernor = {
+export const Unspsc43CrosswalkEdge = {
   type: 'object',
-  apiName: 'RecoveryGovernor',
+  apiName: 'Unspsc43CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RecoveryGovernor',
+    rid: 'ri.Unspsc43CrosswalkEdge',
   },
-} satisfies RecoveryGovernor & { internalDoNotUseMetadata: { rid: string } } as RecoveryGovernor;
+} satisfies Unspsc43CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Unspsc43CrosswalkEdge;
