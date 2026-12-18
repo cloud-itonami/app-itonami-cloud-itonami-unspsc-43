@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,292 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objIntakeDevice = defineObject({
-  apiName: "IntakeDevice",
-  displayName: "Intake Device",
-  pluralDisplayName: "Intake Devices",
-  description: "An electronic device received at the ITAD facility for triage, data-wipe, and disposition processing.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objUnspsc43SchemeEntry = defineObject({
+  apiName: "Unspsc43SchemeEntry",
+  displayName: "UNSPSC-43 Scheme Entry",
+  pluralDisplayName: "UNSPSC-43 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (UNSPSC-43).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    deviceSerial: str(),
-    deviceModel: str(),
-    deviceCategory: str(),
-    intakeTimestamp: ts(),
-    hazardFlagged: bool(),
-    chainOfCustodyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objTriageAssessment = defineObject({
-  apiName: "TriageAssessment",
-  displayName: "Triage Assessment",
-  pluralDisplayName: "Triage Assessments",
-  description: "A triage advisor evaluation of an intake device covering functional status, data sensitivity, and refurbishment viability.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objUnspsc43ConceptNode = defineObject({
+  apiName: "Unspsc43ConceptNode",
+  displayName: "UNSPSC-43 Concept Node",
+  pluralDisplayName: "UNSPSC-43 Concept Nodes",
+  description: "Deterministic classification node implementing oac.HinmokuBoekiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    assessmentTimestamp: ts(),
-    functionalStatus: str(),
-    dataSensitivityLevel: str(),
-    refurbishViabilityScore: dbl(),
-    triageAdvisorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDataWipeRecord = defineObject({
-  apiName: "DataWipeRecord",
-  displayName: "Data Wipe Record",
-  pluralDisplayName: "Data Wipe Records",
-  description: "An auditable record of a data-destruction operation performed on an intake device, including verification status.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objUnspsc43CrosswalkEdge = defineObject({
+  apiName: "Unspsc43CrosswalkEdge",
+  displayName: "UNSPSC-43 Crosswalk Edge",
+  pluralDisplayName: "UNSPSC-43 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting UNSPSC-43 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    wipeMethod: str(),
-    wipeTimestamp: ts(),
-    verificationTimestamp: ts(),
-    verificationPassed: bool(),
-    auditLedgerEntryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDispositionProposal = defineObject({
-  apiName: "DispositionProposal",
-  displayName: "Disposition Proposal",
-  pluralDisplayName: "Disposition Proposals",
-  description: "A proposed disposition outcome for an intake device: resell, refurbish, or certified-recycle.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objUnspsc43Receipt = defineObject({
+  apiName: "Unspsc43Receipt",
+  displayName: "UNSPSC-43 Yataverse Receipt",
+  pluralDisplayName: "UNSPSC-43 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for UNSPSC-43.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    proposedOutcome: str(),
-    proposalTimestamp: ts(),
-    governorApprovalStatus: str(),
-    estimatedRecoveryValue: dbl(),
-    socialImpactScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An immutable append-only entry in the chain-of-custody audit ledger recording a governed operation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    operationType: str(),
-    entryTimestamp: ts(),
-    actorId: str(),
-    governorGatePassed: bool(),
-    ledgerHash: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRecoveryGovernor = defineObject({
-  apiName: "RecoveryGovernor",
-  displayName: "IT Asset Recovery Governor",
-  pluralDisplayName: "IT Asset Recovery Governors",
-  description: "The governor-gated actor that enforces policy constraints on device triage, data-wipe scheduling, and disposition proposals.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    governorPolicyVersion: str(),
-    maxConcurrentDevices: int(),
-    hazardThreshold: dbl(),
-    lastPolicyUpdate: ts(),
-    governorActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkDeviceHasTriageAssessment = defineLink({
-  apiName: "deviceHasTriageAssessment",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objIntakeDevice,
+    object: objUnspsc43SchemeEntry,
     metadata: {
-      apiName: "triageAssessments",
-      displayName: "triageAssessments",
-      pluralDisplayName: "triageAssessments",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objTriageAssessment,
+    object: objUnspsc43ConceptNode,
     metadata: {
-      apiName: "device",
-      displayName: "device",
-      pluralDisplayName: "device",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkDeviceHasDataWipeRecord = defineLink({
-  apiName: "deviceHasDataWipeRecord",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objIntakeDevice,
+    object: objUnspsc43ConceptNode,
     metadata: {
-      apiName: "dataWipeRecords",
-      displayName: "dataWipeRecords",
-      pluralDisplayName: "dataWipeRecords",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDataWipeRecord,
+    object: objUnspsc43CrosswalkEdge,
     metadata: {
-      apiName: "device",
-      displayName: "device",
-      pluralDisplayName: "device",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkDeviceHasDispositionProposal = defineLink({
-  apiName: "deviceHasDispositionProposal",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objIntakeDevice,
+    object: objUnspsc43SchemeEntry,
     metadata: {
-      apiName: "dispositionProposals",
-      displayName: "dispositionProposals",
-      pluralDisplayName: "dispositionProposals",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDispositionProposal,
+    object: objUnspsc43Receipt,
     metadata: {
-      apiName: "device",
-      displayName: "device",
-      pluralDisplayName: "device",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkOperationLoggedInAuditLedger = defineLink({
-  apiName: "operationLoggedInAuditLedger",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "unspsc43ToRepositoryAnchor",
   one: {
-    object: objIntakeDevice,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "auditLedgerEntries",
-      displayName: "auditLedgerEntries",
-      pluralDisplayName: "auditLedgerEntries",
+      apiName: "unspsc43GovernedRecords",
+      displayName: "unspsc43GovernedRecords",
+      pluralDisplayName: "unspsc43GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objUnspsc43SchemeEntry,
     metadata: {
-      apiName: "device",
-      displayName: "device",
-      pluralDisplayName: "device",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkGovernorGovernsDisposition = defineLink({
-  apiName: "governorGovernsDisposition",
+export const linkToCanonicalParent = defineLink({
+  apiName: "unspsc43ToCanonicalParent",
   one: {
-    object: objRecoveryGovernor,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "governedProposals",
-      displayName: "governedProposals",
-      pluralDisplayName: "governedProposals",
+      apiName: "unspsc43SchemeItems",
+      displayName: "unspsc43SchemeItems",
+      pluralDisplayName: "unspsc43SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDispositionProposal,
+    object: objUnspsc43SchemeEntry,
     metadata: {
-      apiName: "governor",
-      displayName: "governor",
-      pluralDisplayName: "governor",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionLogDeviceIntake = defineCreateObjectAction({
-  objectType: objIntakeDevice,
-  apiName: "log-device-intake",
-  displayName: "Log Device Intake",
-  description: "Records a new electronic device received at the ITAD facility, initiating chain-of-custody tracking and appending an audit ledger entry.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objUnspsc43SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm UNSPSC-43 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    deviceSerial: reqStr(),
-    deviceModel: reqStr(),
-    deviceCategory: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -323,17 +363,17 @@ export const actionLogDeviceIntake = defineCreateObjectAction({
   },
 });
 
-export const actionScheduleDataWipe = defineCreateObjectAction({
-  objectType: objDataWipeRecord,
-  apiName: "schedule-data-wipe",
-  displayName: "Schedule Data Wipe",
-  description: "Schedules a data-destruction operation against an intake device based on triage assessment results and governor policy constraints.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objUnspsc43ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a UNSPSC-43 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    wipeMethod: reqStr(),
-    wipeTimestamp: reqTs(),
-    verificationTimestamp: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -342,55 +382,17 @@ export const actionScheduleDataWipe = defineCreateObjectAction({
   },
 });
 
-export const actionFlagHazardConcern = defineCreateObjectAction({
-  objectType: objIntakeDevice,
-  apiName: "flag-hazard-concern",
-  displayName: "Flag Hazard Concern",
-  description: "Flags a device for battery-hazard or unverified-sensitive-data review, blocking further disposition until resolved.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objUnspsc43CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from UNSPSC-43.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    deviceSerial: reqStr(),
-    deviceModel: reqStr(),
-    deviceCategory: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProposeDisposition = defineCreateObjectAction({
-  objectType: objDispositionProposal,
-  apiName: "propose-disposition",
-  displayName: "Propose Disposition",
-  description: "Generates a disposition proposal (resell, refurbish, or certified-recycle) for a device, subject to governor approval gating.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    proposedOutcome: reqStr(),
-    proposalTimestamp: reqTs(),
-    governorApprovalStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionApproveGovernorDisposition = defineCreateObjectAction({
-  objectType: objDispositionProposal,
-  apiName: "approve-governor-disposition",
-  displayName: "Approve Governor Disposition",
-  description: "Approves or rejects a disposition proposal through the IT Asset Recovery Governor gate, recording the decision in the audit ledger.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    proposedOutcome: reqStr(),
-    proposalTimestamp: reqTs(),
-    governorApprovalStatus: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
